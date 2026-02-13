@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>抽選結果</title>
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+  padding-top:100px;
+}
+#result{
+  font-size:40px;
+  margin-top:30px;
+}
+.blink{
+  animation:blink 0.5s infinite alternate;
+}
+@keyframes blink{
+  from{opacity:1;}
+  to{opacity:0.3;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="loading" class="blink">抽選中...</h1>
+<div id="result"></div>
+
+<script>
+setTimeout(function(){
+  document.getElementById("loading").style.display="none";
+  document.getElementById("result").innerHTML=
+  "残念…😢<br><br>明日も挑戦してね✨";
+},3000);
+</script>
+
+</body>
+</html>
