@@ -6,45 +6,39 @@
 <style>
 body{
   margin:0;
-  background:linear-gradient(45deg,#000000,#1a1a1a,#000000);
+  background:black;
   color:gold;
   text-align:center;
   font-family:sans-serif;
-  overflow:hidden;
-}
-.container{
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
+  padding-top:100px;
 }
 h1{
-  font-size:48px;
-  animation: glow 1s infinite alternate;
+  font-size:30px;
 }
-p{
-  font-size:28px;
-  margin-top:20px;
+#result{
+  font-size:45px;
+  margin-top:40px;
 }
-@keyframes glow{
-  from{ text-shadow:0 0 10px gold,0 0 20px orange; }
-  to{ text-shadow:0 0 20px yellow,0 0 40px gold; }
+.blink{
+  animation:blink 0.5s infinite alternate;
+}
+@keyframes blink{
+  from{opacity:1;}
+  to{opacity:0.3;}
 }
 </style>
 </head>
-
 <body>
 
-<div class="container" id="result">
-  <h1>抽選中...</h1>
-</div>
+<h1>抽選中...</h1>
+<div id="result"></div>
 
 <script>
 setTimeout(function(){
-  document.getElementById("result").innerHTML = 
-  "<h1>🎉✨ 当選！！！ ✨🎉</h1>" +
-  "<p>🎁 ともちゃむから景品を受け取ろう！ 🎁</p>";
-},2000);
+  document.getElementById("result").innerHTML =
+  "🎉🎉 当選！！！ 🎉🎉<br><br>ともちゃむから景品を受け取ろう！✨";
+  document.getElementById("result").classList.add("blink");
+},3000);
 </script>
 
 </body>
