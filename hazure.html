@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
 <meta charset="UTF-8">
 <title>抽選結果</title>
 <style>
 body{
+  margin:0;
   background:black;
-  color:white;
+  color:gold;
   text-align:center;
   font-family:sans-serif;
   padding-top:100px;
 }
+h1{
+  font-size:30px;
+}
 #result{
-  font-size:40px;
-  margin-top:30px;
+  font-size:45px;
+  margin-top:40px;
 }
 .blink{
   animation:blink 0.5s infinite alternate;
@@ -24,17 +28,16 @@ body{
 }
 </style>
 </head>
-
 <body>
 
-<h1 id="loading" class="blink">抽選中...</h1>
+<h1>抽選中...</h1>
 <div id="result"></div>
 
 <script>
 setTimeout(function(){
-  document.getElementById("loading").style.display="none";
-  document.getElementById("result").innerHTML=
-  "残念…😢<br><br>明日も挑戦してね✨";
+  document.getElementById("result").innerHTML =
+  "😢 残念…<br><br>また明日も挑戦してね！";
+  document.getElementById("result").classList.add("blink");
 },3000);
 </script>
 
