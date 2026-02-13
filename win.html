@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>抽選結果</title>
+<style>
+body{
+  margin:0;
+  background:linear-gradient(45deg,#000000,#1a1a1a,#000000);
+  color:gold;
+  text-align:center;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+h1{
+  font-size:48px;
+  animation: glow 1s infinite alternate;
+}
+p{
+  font-size:28px;
+  margin-top:20px;
+}
+@keyframes glow{
+  from{ text-shadow:0 0 10px gold,0 0 20px orange; }
+  to{ text-shadow:0 0 20px yellow,0 0 40px gold; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="result">
+  <h1>抽選中...</h1>
+</div>
+
+<script>
+setTimeout(function(){
+  document.getElementById("result").innerHTML = 
+  "<h1>🎉✨ 当選！！！ ✨🎉</h1>" +
+  "<p>🎁 ともちゃむから景品を受け取ろう！ 🎁</p>";
+},2000);
+</script>
+
+</body>
+</html>
